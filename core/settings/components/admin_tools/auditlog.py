@@ -1,14 +1,13 @@
-"""
-Настройки django-auditlog
-
-Компонент отвечает за:
-1. Отслеживание изменений моделей
-2. Сохранение истории изменений
-"""
-
-# ------------------ ОСНОВНЫЕ НАСТРОЙКИ -------------------
-
+# Отслеживать все модели проекта
 AUDITLOG_INCLUDE_ALL_MODELS = True
 
-# Очищать старые логи через CRON или Celery
-AUDITLOG_CLEANUP_DAYS = 180
+# Поля, которые не пишутся в аудит (хеши паролей)
+AUDITLOG_EXCLUDE_TRACKING_FIELDS = ("password",)
+
+# Модели, которые не отслеживаются (сессии и попытки входа)
+AUDITLOG_EXCLUDE_TRACKING_MODELS = (
+    "sessions.session",
+    "axes.accessattempt",
+    "axes.accesslog",
+    "axes.accessfailurelog",
+)

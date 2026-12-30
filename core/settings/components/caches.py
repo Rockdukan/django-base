@@ -1,15 +1,4 @@
-"""
-Настройки кэширования Django
-
-Компонент отвечает за:
-1. Конфигурацию бэкендов кэширования
-2. Настройки кэша для шаблонов и middleware
-3. Определение параметров хранения кэшированных данных
-"""
-
 import os
-
-from django.conf import settings
 
 # ------------------ ОСНОВНЫЕ НАСТРОЙКИ КЭША -------------------
 # Бэкенд кэширования.
@@ -54,23 +43,6 @@ CACHES = {
         "OPTIONS": {},
     }
 }
-
-# ------------------ НАСТРОЙКИ КЭШИРОВАНИЯ ШАБЛОНОВ -------------------
-
-# Настройки кэширования шаблонов
-# Применяются только в продакшн-режиме (когда DEBUG = False)
-TEMPLATE_LOADERS = None
-
-if not settings.DEBUG:  # Используем глобальную переменную DEBUG из settings.py
-    TEMPLATE_LOADERS = [
-        (
-            "django.template.loaders.cached.Loader",
-            [
-                "django.template.loaders.filesystem.Loader",
-                "django.template.loaders.app_directories.Loader",
-            ],
-        ),
-    ]
 
 # ------------------ НАСТРОЙКИ MIDDLEWARE КЭШИРОВАНИЯ -------------------
 

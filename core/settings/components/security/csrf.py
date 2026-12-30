@@ -39,10 +39,6 @@ CSRF_COOKIE_SECURE = env.bool("CSRF_COOKIE_SECURE", default=True)
 # SameSite флаг для CSRF-cookie
 CSRF_COOKIE_SAMESITE = "Lax"
 
-# ------------------ ПРОВЕРКА РЕФЕРЕРА -------------------
-
-# Требовать заголовок Referer для проверки CSRF
-CSRF_REFERER_CHECK_ORIGIN = True
 
 # ------------------ ДОВЕРЕННЫЕ ИСТОЧНИКИ -------------------
 
@@ -63,15 +59,9 @@ CSRF_USE_SESSIONS = False
 # Сбрасывать CSRF-токен при выходе пользователя
 CSRF_ROTATE_ON_LOGOUT = False
 
-# ------------------ CSRF В AJAX-ЗАПРОСАХ -------------------
 
-# Имя атрибута в HTML-формах для CSRF-токена
-CSRF_FORM_FIELD_NAME = "csrfmiddlewaretoken"
 
 # ------------------ ОБРАБОТКА ОШИБОК CSRF -------------------
-
-# Шаблон для страницы с ошибкой CSRF
-CSRF_FAILURE_TEMPLATE = "403_csrf.html"
 
 # View для обработки ошибок CSRF
 CSRF_FAILURE_VIEW = "django.views.csrf.csrf_failure"

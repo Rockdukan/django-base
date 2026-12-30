@@ -5,6 +5,7 @@ from django.urls import include, path
 
 import core.admin  # noqa: F401, E402
 
+
 urlpatterns = [
     # ----------------- CABINET -------------------
     path("cabinet/logs/", include("log_viewer.urls")),
@@ -13,14 +14,6 @@ urlpatterns = [
     path("", include("apps.index.urls")),
 ]
 
-
-# --------------------------- SWAGGER (API docs) ------------------------
-try:
-    from core.settings.components.api.swagger import swagger_urlpatterns
-
-    urlpatterns += swagger_urlpatterns
-except Exception:
-    pass
 
 # --------------------------- URLS EXTENDED ----------------------------
 if settings.DEBUG:

@@ -1,20 +1,15 @@
+# Логи: консоль и файлы general.log, errors.log, security.log в LOGS_DIR
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
     "formatters": {
         "verbose": {
-            "format": "{levelname} {asctime} {module} {process:d} {thread:d} {message}",
+            "format": "[{levelname}] {asctime} {module} {process:d} {thread:d} {message}",
             "style": "{",
         },
         "simple": {
             "format": "{levelname} {message}",
             "style": "{",
-        },
-        "json": {
-            "format": (
-                "{'time': '%(asctime)s', 'level': '%(levelname)s', 'name': '%(name)s', 'message': '%(message)s'}"
-            ),
-            "class": "pythonjsonlogger.jsonlogger.JsonFormatter",
         },
     },
     "filters": {
@@ -29,7 +24,7 @@ LOGGING = {
         "console": {
             "level": "INFO",
             "class": "logging.StreamHandler",
-            "formatter": "simple" if DEBUG else "json",
+            "formatter": "simple" if DEBUG else "verbose",
         },
         "file_general": {
             "level": "INFO",

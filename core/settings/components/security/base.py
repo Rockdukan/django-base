@@ -14,25 +14,28 @@ env = environ.Env()
 
 # ----------------- НАСТРОЙКИ ЗАЩИТЫ HTTP-ЗАГОЛОВКОВ -------------------
 
-# HTTP Strict Transport Security (HSTS)
-SECURE_HSTS_SECONDS = 31536000  # 1 год
-SECURE_HSTS_INCLUDE_SUBDOMAINS = True
-SECURE_HSTS_PRELOAD = True
+# HSTS: сколько секунд браузер ходит на сайт только по HTTPS.
+
+# Увеличивайте (например, до 31536000), когда HTTPS на домене проверен
+SECURE_HSTS_SECONDS = env.int("SECURE_HSTS_SECONDS", default=3600)
+
+# Распространить HSTS на все поддомены
+SECURE_HSTS_INCLUDE_SUBDOMAINS = False
+
+# Разрешить внесение домена в preload-список браузеров
+SECURE_HSTS_PRELOAD = False
 
 # Защита от атак на основе Content-Type
 SECURE_CONTENT_TYPE_NOSNIFF = True
 
-# Защита от XSS-атак в старых браузерах
-SECURE_BROWSER_XSS_FILTER = True
+
 
 # Указывает, как определить, что запрос пришел
 # через HTTPS, при работе за прокси
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
+# Что передавать в заголовке Referer при переходе на другие сайты
 SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
-
-# Отключение предупреждения о Referrer-Policy
-SILENCED_SYSTEM_CHECKS = ["security.W022"]
 
 
 # ------------------- НАСТРОЙКИ ХЭШИРОВАНИЯ ПАРОЛЕЙ --------------------

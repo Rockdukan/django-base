@@ -44,7 +44,7 @@ class SlugMixin(models.Model):
             model_class = self.__class__
 
             # Ищем дубликаты slug, исключая текущий объект
-            while model_class.objects.filter(slug=new_slug).exclude(pk=self.pk).exists():
+            while model_class._base_manager.filter(slug=new_slug).exclude(pk=self.pk).exists():
                 new_slug = f"{base_slug}-{counter}"
                 counter += 1
 

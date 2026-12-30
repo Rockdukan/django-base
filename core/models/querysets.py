@@ -14,6 +14,10 @@ class SoftDeleteQuerySet(models.QuerySet):
         """
         return self.filter(is_deleted=False)
 
+    def delete(self):
+        count = self.soft_delete()
+        return count, {self.model._meta.label: count}
+
     def deleted(self):
         """
         Возвращает только мягко удалённые записи.
